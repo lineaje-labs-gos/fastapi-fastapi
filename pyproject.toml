@@ -1,14 +1,17 @@
 [build-system]
-requires = ["pdm-backend"]
+requires = [
+    "pdm-backend",
+]
 build-backend = "pdm.backend"
 
 [project]
 name = "fastapi"
-dynamic = ["version"]
 description = "FastAPI framework, high performance, easy to learn, fast to code, ready for production"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = [
+    "LICENSE",
+]
 requires-python = ">=3.10"
 authors = [
     { name = "Sebastián Ramírez", email = "tiangolo@gmail.com" },
@@ -49,13 +52,18 @@ dependencies = [
     "annotated-doc>=0.0.2",
     "opentelemetry-api>=1.44.0",
 ]
+version = "0.162.0+lineaje.1"
+maintainers = [
+    { name = "Lineaje DepFixer", email = "221268890+Lineaje-DepFixer@users.noreply.github.com" },
+]
 
 [project.urls]
-Homepage = "https://github.com/fastapi/fastapi"
+Homepage = "https://github.com/lineaje-labs-gos/fastapi-fastapi"
 Documentation = "https://fastapi.tiangolo.com/"
-Repository = "https://github.com/fastapi/fastapi"
+Repository = "https://github.com/lineaje-labs-gos/fastapi-fastapi"
 Issues = "https://github.com/fastapi/fastapi/issues"
 Changelog = "https://fastapi.tiangolo.com/release-notes/"
+Tracker = "https://github.com/lineaje-labs-gos/fastapi-fastapi/issues"
 
 [project.optional-dependencies]
 opentelemetry = [
@@ -67,66 +75,41 @@ standard = [
     "opentelemetry-exporter-otlp-proto-http>=1.44.0",
     "fastapi-cli[standard] >=0.0.32",
     "fastar >= 0.9.0",
-    # For the test client
     "httpx >=0.23.0,<1.0.0",
     "httpx2 >=2.0.0",
-    # For templates
     "jinja2 >=3.1.5",
-    # For forms and file uploads
     "python-multipart >=0.0.18",
-    # To validate email fields
     "email-validator >=2.0.0",
-    # Uvicorn with uvloop
     "uvicorn[standard] >=0.12.0",
-    # # Settings management
     "pydantic-settings >=2.0.0",
-    # # Extra Pydantic data types
     "pydantic-extra-types >=2.0.0",
 ]
-
 standard-no-fastapi-cloud-cli = [
     "opentelemetry-sdk>=1.44.0",
     "opentelemetry-exporter-otlp-proto-http>=1.44.0",
     "fastapi-cli[standard-no-fastapi-cloud-cli] >=0.0.32",
-    # For the test client
     "httpx >=0.23.0,<1.0.0",
     "httpx2 >=2.0.0",
-    # For templates
     "jinja2 >=3.1.5",
-    # For forms and file uploads
     "python-multipart >=0.0.18",
-    # To validate email fields
     "email-validator >=2.0.0",
-    # Uvicorn with uvloop
     "uvicorn[standard] >=0.12.0",
-    # # Settings management
     "pydantic-settings >=2.0.0",
-    # # Extra Pydantic data types
     "pydantic-extra-types >=2.0.0",
 ]
-
 all = [
     "opentelemetry-sdk>=1.44.0",
     "opentelemetry-exporter-otlp-proto-http>=1.44.0",
     "fastapi-cli[standard] >=0.0.32",
-    # # For the test client
     "httpx >=0.23.0,<1.0.0",
     "httpx2 >=2.0.0",
-    # For templates
     "jinja2 >=3.1.5",
-    # For forms and file uploads
     "python-multipart >=0.0.18",
-    # For Starlette's SessionMiddleware, not commonly used with FastAPI
     "itsdangerous >=1.1.0",
-    # For Starlette's schema generation, would not be used with FastAPI
     "pyyaml >=5.3.1",
-    # To validate email fields
     "email-validator >=2.0.0",
-    # Uvicorn with uvloop
     "uvicorn[standard] >=0.12.0",
-    # Settings management
     "pydantic-settings >=2.0.0",
-    # Extra Pydantic data types
     "pydantic-extra-types >=2.0.0",
 ]
 
@@ -177,7 +160,6 @@ tests = [
     "sentry-sdk>=2.70.0",
     "opentelemetry-sdk>=1.44.0",
     "opentelemetry-exporter-otlp-proto-http>=1.44.0",
-
     { include-group = "docs-tests" },
     "anyio[trio] >=3.2.1,<5.0.0",
     "coverage[toml] >=7.13,<8.0",
@@ -207,20 +189,24 @@ translations = [
 ]
 
 [tool.pdm]
-version = { source = "file", path = "fastapi/__init__.py" }
 distribution = true
+
+[tool.pdm.version]
+source = "file"
+path = "fastapi/__init__.py"
 
 [tool.pdm.build]
 source-includes = [
     "tests/",
     "docs_src/",
     "scripts/",
-    # For a test
     "docs/en/docs/img/favicon.png",
 ]
 
 [tool.mypy]
-plugins = ["pydantic.mypy"]
+plugins = [
+    "pydantic.mypy",
+]
 strict = true
 
 [[tool.mypy.overrides]]
@@ -242,9 +228,9 @@ disallow_untyped_calls = false
 [tool.pytest]
 minversion = "9.0"
 addopts = [
-  "--strict-config",
-  "--strict-markers",
-  "--ignore=docs_src",
+    "--strict-config",
+    "--strict-markers",
+    "--ignore=docs_src",
 ]
 strict_xfail = true
 filterwarnings = [
@@ -253,23 +239,25 @@ filterwarnings = [
 timeout = "20"
 
 [tool.coverage.run]
-patch = ["subprocess", "_exit"]
+patch = [
+    "subprocess",
+    "_exit",
+]
 parallel = true
 data_file = "coverage/.coverage"
 source = [
     "docs_src",
     "tests",
-    "fastapi"
+    "fastapi",
 ]
 relative_files = true
-context = '${CONTEXT}'
+context = "${CONTEXT}"
 omit = [
     "tests/benchmarks/*",
     "tests/memory_benchmarks/*",
     "docs_src/response_model/tutorial003_04_py310.py",
-    "docs_src/dependencies/tutorial013_an_py310.py",  # temporary code example?
-    "docs_src/dependencies/tutorial014_an_py310.py",  # temporary code example?
-    # Pydantic v1 migration, no longer tested
+    "docs_src/dependencies/tutorial013_an_py310.py",
+    "docs_src/dependencies/tutorial014_an_py310.py",
     "docs_src/pydantic_v1_in_v2/tutorial001_an_py310.py",
     "docs_src/pydantic_v1_in_v2/tutorial002_an_py310.py",
     "docs_src/pydantic_v1_in_v2/tutorial003_an_py310.py",
@@ -284,59 +272,105 @@ sort = "-Cover"
 show_contexts = true
 
 [tool.ruff]
-# Translation fixtures intentionally contain malformed code and comments.
-extend-exclude = ["scripts/tests/test_translation_fixer/**/*.md"]
+extend-exclude = [
+    "scripts/tests/test_translation_fixer/**/*.md",
+]
 
 [tool.ruff.lint]
 select = [
-    "E",  # pycodestyle errors
-    "W",  # pycodestyle warnings
-    "F",  # pyflakes
-    "I",  # isort
-    "B",  # flake8-bugbear
-    "C4",  # flake8-comprehensions
-    "UP",  # pyupgrade
+    "E",
+    "W",
+    "F",
+    "I",
+    "B",
+    "C4",
+    "UP",
 ]
 ignore = [
-    "E501",  # line too long, handled by black
-    "B008",  # do not perform function calls in argument defaults
-    "C901",  # too complex
+    "E501",
+    "B008",
+    "C901",
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"__init__.py" = ["F401"]
-"docs_src/custom_request_and_route/tutorial002_an_py310.py" = ["B904"]
-"docs_src/custom_request_and_route/tutorial002_py310.py" = ["B904"]
-"docs_src/custom_response/tutorial007_py310.py" = ["B007"]
-"docs_src/dependencies/tutorial007_py310.py" = ["F821"]
-"docs_src/dependencies/tutorial008_an_py310.py" = ["F821"]
-"docs_src/dependencies/tutorial008_py310.py" = ["F821"]
-"docs_src/dependencies/tutorial008b_an_py310.py" = ["B904"]
-"docs_src/dependencies/tutorial008b_py310.py" = ["B904"]
-"docs_src/dependencies/tutorial010_py310.py" = ["F821"]
-"docs_src/path_operation_advanced_configuration/tutorial007_py310.py" = ["B904"]
-"docs_src/query_params_str_validations/tutorial012_an_py310.py" = ["B006"]
-"docs_src/query_params_str_validations/tutorial013_an_py310.py" = ["B006"]
-"docs_src/security/tutorial004_an_py310.py" = ["B904"]
-"docs_src/security/tutorial004_py310.py" = ["B904"]
-"docs_src/security/tutorial005_an_py310.py" = ["B904"]
-"docs_src/security/tutorial005_py310.py" = ["B904"]
-"docs_src/json_base64_bytes/tutorial001_py310.py" = ["UP012"]
-"docs_src/stream_json_lines/tutorial001_py310.py" = ["UP028"]
-"docs_src/stream_data/tutorial001_py310.py" = ["UP028"]
-"docs_src/stream_data/tutorial002_py310.py" = ["UP028"]
-"docs_src/server_sent_events/tutorial001_py310.py" = ["UP028"]
+"__init__.py" = [
+    "F401",
+]
+"docs_src/custom_request_and_route/tutorial002_an_py310.py" = [
+    "B904",
+]
+"docs_src/custom_request_and_route/tutorial002_py310.py" = [
+    "B904",
+]
+"docs_src/custom_response/tutorial007_py310.py" = [
+    "B007",
+]
+"docs_src/dependencies/tutorial007_py310.py" = [
+    "F821",
+]
+"docs_src/dependencies/tutorial008_an_py310.py" = [
+    "F821",
+]
+"docs_src/dependencies/tutorial008_py310.py" = [
+    "F821",
+]
+"docs_src/dependencies/tutorial008b_an_py310.py" = [
+    "B904",
+]
+"docs_src/dependencies/tutorial008b_py310.py" = [
+    "B904",
+]
+"docs_src/dependencies/tutorial010_py310.py" = [
+    "F821",
+]
+"docs_src/path_operation_advanced_configuration/tutorial007_py310.py" = [
+    "B904",
+]
+"docs_src/query_params_str_validations/tutorial012_an_py310.py" = [
+    "B006",
+]
+"docs_src/query_params_str_validations/tutorial013_an_py310.py" = [
+    "B006",
+]
+"docs_src/security/tutorial004_an_py310.py" = [
+    "B904",
+]
+"docs_src/security/tutorial004_py310.py" = [
+    "B904",
+]
+"docs_src/security/tutorial005_an_py310.py" = [
+    "B904",
+]
+"docs_src/security/tutorial005_py310.py" = [
+    "B904",
+]
+"docs_src/json_base64_bytes/tutorial001_py310.py" = [
+    "UP012",
+]
+"docs_src/stream_json_lines/tutorial001_py310.py" = [
+    "UP028",
+]
+"docs_src/stream_data/tutorial001_py310.py" = [
+    "UP028",
+]
+"docs_src/stream_data/tutorial002_py310.py" = [
+    "UP028",
+]
+"docs_src/server_sent_events/tutorial001_py310.py" = [
+    "UP028",
+]
 
 [tool.ruff.lint.isort]
-known-third-party = ["fastapi", "pydantic", "starlette"]
+known-third-party = [
+    "fastapi",
+    "pydantic",
+    "starlette",
+]
 
 [tool.ruff.lint.pyupgrade]
-# Preserve types, even if a file imports `from __future__ import annotations`.
 keep-runtime-typing = true
 
 [tool.inline-snapshot]
-# default-flags=["fix"]
-# default-flags=["create"]
 
 [tool.typos.files]
 extend-exclude = [
@@ -367,11 +401,8 @@ extend-exclude = [
 
 [tool.typos.default]
 extend-ignore-re = [
-    # GitHub usernames in @mentions
     "@[a-zA-Z0-9](?:-?[a-zA-Z0-9])*",
-    # Quoted typo documented in a release note
     "'wll' to 'will'",
-    # German article title in a release note
     "FastAPI Modul.",
 ]
 
@@ -388,8 +419,6 @@ ser = "ser"
 
 [tool.ty.src]
 exclude = [
-    # These docs examples are intentionally partial, dynamic, environment-driven,
-    # deprecated, or currently require broader tutorial rewrites to satisfy ty.
     "docs_src/additional_status_codes/",
     "docs_src/app_testing/tutorial003_py310.py",
     "docs_src/body_multiple_params/",
